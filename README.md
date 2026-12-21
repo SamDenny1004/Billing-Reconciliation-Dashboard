@@ -26,7 +26,7 @@ Synthetic (simulated) dataset built for this project, since real billing data is
 |`invoices`|One row per invoice: invoice\_id, customer\_name, invoice\_date, invoice amount|
 |`payments`|Simulated payments (payments.csv) with payment\_date and amount paid|
 |`Reconciliation`|Invoice-level view: invoiced, collected, outstanding, excess paid, payment status|
-|`Date`|Date table, related to `Reconciliation\\\[invoice\\\_date]`|
+|`Date`|Date table, related to `Reconciliation[invoice_date]`|
 
 632 invoices in total. Each invoice is classified as **Matched**, **Unpaid**, **Short Paid** or **Excess Paid**.
 
@@ -47,10 +47,10 @@ Synthetic (simulated) dataset built for this project, since real billing data is
 
 |Metric|Value|
 |-|-|
-|Total Invoiced|56,020,697|
-|Total Collected|41,993,646|
-|Outstanding|14,905,661|
-|Excess Paid|878,610|
+|Total Invoiced|₹56,020,697|
+|Total Collected|₹41,993,646|
+|Outstanding|₹14,905,661|
+|Excess Paid|₹878,610|
 |Collection Rate (excl. excess)|73.39%|
 |Matched invoices|375 of 632 (59.34%)|
 |Unpaid / Short Paid / Excess Paid|158 / 62 / 37 invoices|
@@ -72,11 +72,11 @@ Concentration measure used in the Top 10 chart title:
 ```DAX
 Top 10 Share =
 VAR Top10 =
-    TOPN ( 10, ALL ( Reconciliation\\\[customer\\\_name] ), \\\[Outstanding Amount] )
+    TOPN ( 10, ALL ( Reconciliation[customer_name] ), [Outstanding Amount] )
 VAR Top10Total =
-    SUMX ( Top10, \\\[Outstanding Amount] )
+    SUMX ( Top10, [Outstanding Amount] )
 VAR GrandTotal =
-    CALCULATE ( \\\[Outstanding Amount], ALL ( Reconciliation\\\[customer\\\_name] ) )
+    CALCULATE ( [Outstanding Amount], ALL ( Reconciliation[customer_name] ) )
 RETURN
     DIVIDE ( Top10Total, GrandTotal )
 ```
@@ -84,7 +84,7 @@ RETURN
 ```DAX
 Top 10 Title =
 "Top 10 Customers by Outstanding | Top 10 Share: "
-    \\\& FORMAT ( \\\[Top 10 Share], "0.0%" )
+    & FORMAT ( [Top 10 Share], "0.0%" )
 ```
 
 Other measures in the model: Outstanding Amount, Collection Rate (excl. excess), Short Paid Amount, Matched %, ageing bucket logic driven by the As Of Date, Collected by Month (uses `TREATAS` on payment date), and Recon Status.
@@ -93,7 +93,7 @@ Other measures in the model: Outstanding Amount, Collection Rate (excl. excess),
 
 * Every visual and the invoice table total tie back to the same 56,020,697 invoiced figure.
 * Collected by Month uses payment date, so the monthly trend shows when cash actually arrived, not when the invoice was raised.
-* The Top 10 chart uses a Top N visual filter on `customer\\\_name` by Outstanding Amount.
+* The Top 10 chart uses a Top N visual filter on `customer_name` by Outstanding Amount.
 
 ## Roadmap
 
@@ -104,15 +104,14 @@ Other measures in the model: Outstanding Amount, Collection Rate (excl. excess),
 ## Files
 
 ```
-├── data/            invoices.csv, payments.csv
-├── sql/             SQL used to build the reconciliation
-├── python/          reconciliation.ipynb
-├── powerbi/         Billing Reconciliation.pbix
-└── images/          dashboard.png
+├── Billing Reconciliation.pbix   Power BI dashboard
+├── Billing Reconciliation.xlsx   Source workbook (invoices)
+├── payments.csv                  Simulated payments
+├── dashboard.png                 Dashboard screenshot
+└── README.md
 ```
 
 ## Author
 
-**Sam Dhanraj Denny** · Aspiring Data Analyst · SQL · Power BI · Excel
-GitHub: [SamDenny1004](https://github.com/SamDenny1004)
+**Sam Dhanraj Denny** · Aspiring Data Analyst · SQL · Power BI · Excel · GitHub: [SamDenny1004](https://github.com/SamDenny1004)
 
