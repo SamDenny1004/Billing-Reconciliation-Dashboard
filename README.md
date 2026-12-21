@@ -1,10 +1,12 @@
-# Billing Reconciliation \& Variance Analysis Dashboard
+# Billing Reconciliation & Variance Analysis Dashboard
 
 A Power BI dashboard that reconciles invoices against payments and shows the collections team where the money is stuck and who to call first.
 
 **Tools:** Power BI (DAX, data modelling) · SQL · Python (pandas) · Excel
 
-!\[Dashboard](dashboard.png)
+**Data:** Simulated invoices and payments (amounts in INR), built for portfolio purposes.
+
+![Dashboard](dashboard.png)
 
 ## Business problem
 
