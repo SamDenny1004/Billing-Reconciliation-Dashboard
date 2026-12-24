@@ -2,7 +2,7 @@
 
 A Power BI dashboard that reconciles invoices against payments and shows the collections team where the money is stuck and who to call first.
 
-**Tools:** Power BI (DAX, data modelling) · SQL · Excel
+**Tools:** Power BI (DAX, data modelling) · SQL (MySQL) · Excel
 
 **Data:** Simulated invoices and payments (amounts in INR), built for portfolio purposes.
 
@@ -89,6 +89,21 @@ Top 10 Title =
 
 Other measures in the model: Outstanding Amount, Collection Rate (excl. excess), Short Paid Amount, Matched %, ageing bucket logic driven by the As Of Date, Collected by Month (uses `TREATAS` on payment date), and Recon Status.
 
+## SQL build (MySQL 8+)
+
+[`reconciliation.sql`](reconciliation.sql) rebuilds the reconciliation in MySQL from the raw invoice and payment tables.
+
+|Step|What it does|SQL used|
+|-|-|-|
+|Cleaning views|Convert text columns to dates and decimals|`CAST`, `STR_TO_DATE`|
+|`reconciliation` view|One row per invoice with collected, outstanding, excess and status|`LEFT JOIN`, `GROUP BY`, `CASE`|
+|Control check|Collected + Outstanding − Excess Paid = Invoiced|Aggregates|
+|Status, collection rate, ageing|Status counts, collection rate, outstanding by days past due (as of 30 Sep 2026)|`DATEDIFF`, window share of total|
+|Top 10 customers|Ranked by outstanding, with cumulative share|CTEs, `RANK`, `SUM() OVER`|
+|Monthly trends|Running total of collections by payment month; month-on-month change in invoicing|`SUM() OVER`, `LAG`|
+
+**To run it:** create a database named `billing_recon`, import `invoices.csv` and `payments.csv` as tables `invoices` and `payments` with all columns as text, then run the script.
+
 ## Design notes
 
 * Every visual and the invoice table total tie back to the same 56,020,697 invoiced figure.
@@ -106,7 +121,9 @@ Other measures in the model: Outstanding Amount, Collection Rate (excl. excess),
 ```
 ├── Billing Reconciliation.pbix   Power BI dashboard
 ├── Billing Reconciliation.xlsx   Source workbook (invoices)
+├── invoices.csv                  Simulated invoices (input for SQL)
 ├── payments.csv                  Simulated payments
+├── reconciliation.sql            MySQL build
 ├── dashboard.png                 Dashboard screenshot
 └── README.md
 ```
