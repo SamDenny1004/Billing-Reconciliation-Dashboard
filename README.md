@@ -64,6 +64,7 @@ Synthetic (simulated) dataset built for this project, since real billing data is
 2. **Concentration:** the Top 10 customers account for **57.9%** of outstanding. The top three are Cedar Compliance Group (1.02M), Peak Arbitration Centre (0.96M) and Zenith Claims Management (0.95M).
 3. **Payment quality:** only 59.34% of invoices are fully matched; 62 are short paid and 37 are overpaid and need refund or adjustment review.
 4. **Recommendation:** start collections with the Top 10 list, prioritising those with 90+ day balances.
+5. **Possible duplicates:** 12 invoices (₹951,670) match another invoice on customer, category, date and amount. They are included in the totals and should be verified before follow-up.
 
 ## Selected DAX
 
