@@ -121,7 +121,7 @@ Other measures in the model: Outstanding Amount, Collection Rate (excl. excess),
 
 ```
 ├── Billing Reconciliation.pbix   Power BI dashboard
-├── Billing Reconciliation.xlsx   Source workbook (invoices)
+├── Billing Reconciliation.xlsx   Reconciliation workbook (invoice-level)
 ├── invoices.csv                  Simulated invoices (input for SQL)
 ├── payments.csv                  Simulated payments
 ├── reconciliation.sql            MySQL build
